@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo Application</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .text-strikethrough {
+        text-decoration: line-through;
+        color: grey;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 >Todo Application</h1>
+    <form action="/" method="post" class="row">
+        <div class="taskInput">
+            <input class="form-control form-control-lg" type="text" name="title" placeholder="Add a new task..." required>
+        </div>
+        <div class="submitbtn">
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Add</button>
+        </div>
+    </form>
+    <div class="showTask">
+        <th:block th:each="task : ${tasks}">
+            <div class="card">
+                <div class="card-body">
+                    <span th:classappend="${task.completed} ? 'text-strikethrough'" th:text="${task.title}">Task Title</span>
+
+                    <div>
+                        <a th:href="@{/{id}/toggle(id=${task.id})}" class="btn">Toggle</a>
+                        <a th:href="@{/{id}/delete(id=${task.id})}" class="btn">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </th:block>
+    </div>
+</div>
+</body>
+</html>
